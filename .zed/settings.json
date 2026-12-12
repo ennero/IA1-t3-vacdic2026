@@ -1,0 +1,10 @@
+{
+  "terminal": {
+    "shell": {
+      "with_arguments": {
+        "program": "/usr/bin/bash",
+        "args": ["--login", "-i"]
+      }
+    }
+  }
+}
