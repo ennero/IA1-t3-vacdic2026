@@ -46,8 +46,18 @@ La conexión y las llamadas se validaron con MCP Inspector. Las capturas están 
 - [Catálogo de unidades SI](evidencia-mcp/recurso-unidades-si.png)
 - [Prompt `explicar`](evidencia-mcp/prompt-explicar.png)
 
+## Transcripción del audio
+
+La transcripción automática de la grabación está en [`audio-transcript.json`](audio-transcript.json). Se generó localmente con HyperFrames CLI 0.10.35 y Parakeet `parakeet-tdt-0.6b-v3` (int8); no se subió el MP4 a un servicio de transcripción remoto. Cada entrada contiene una palabra y sus tiempos, en segundos:
+
+```json
+{"id":"w0","text":"Ya","start":13.84,"end":14}
+```
+
+Este formato permite localizar frases por tiempo y reutilizar los datos para subtítulos. Es reconocimiento automático y puede confundir nombres o términos técnicos; se contrastaron los requisitos con la diapositiva y la prueba en Inspector. El MP4 original no forma parte del repositorio.
+
 ## Qué entregar
 
-Entrega la carpeta del proyecto (o un ZIP) para que no se pierda la dependencia entre `server.py` y `conversions.py`, junto con la(s) captura(s) de MCP Inspector. Como mínimo, deben ir `server.py`, `conversions.py` y `pyproject.toml`; `README.md` y `RESEARCH.md` documentan cómo ejecutarlo y las decisiones técnicas.
+Entrega la carpeta del proyecto (o un ZIP) para que no se pierda la dependencia entre `server.py` y `conversions.py`, junto con la(s) captura(s) de MCP Inspector. Como mínimo, deben ir `server.py`, `conversions.py` y `pyproject.toml`; `README.md` y `RESEARCH.md` documentan cómo ejecutarlo y las decisiones técnicas. `audio-transcript.json` es material de referencia y no es necesario para ejecutar el servidor.
 
 El nombre de la herramienta `celcius_a_fa` conserva exactamente la grafía de la consigna para que coincida con la rúbrica, aunque en español la palabra correcta es *Celsius*.
